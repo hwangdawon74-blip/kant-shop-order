@@ -21,6 +21,28 @@ print("=== 1. 주문별 금액 ===")
 # TODO 1. 주문마다 금액(가격 x 수량의 합)을 구해 출력하세요.
 
 
+for order in orders:
+   list_amount = 0
+   for list in order["items"].keys():
+
+       #print(products[list]["price"] * order["items"][list])
+    
+    subtotal = products[list]["price"] * order["items"][list]
+    list_amount += subtotal
+       
+   
+   print(f"{order["id"]}번 주문: {list_amount}원")
+
+   
+        
+
+
+
+#    print(orders[0]["id"]) 1로 뜸
+#print(order["id"]) - 1,2,3,4,5,6 으로 뜸
+#print(order["items"]) - {"키보드": 1, "마우스": 2}
+# print({products[list]["price"]} - 주문 상품별 금액 뜸, 수량만 곱해주면 됨
+
 print("=== 2. 할인 적용 ===")
 # TODO 2. 주문 금액이 100,000원 이상이면 10% 할인한 금액을,
 #         아니면 원래 금액을 출력하세요.
